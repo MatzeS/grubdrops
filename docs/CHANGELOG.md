@@ -4,6 +4,14 @@ All notable changes to GrubDrops.
 
 ## [Unreleased]
 
+### Added
+
+- **Docker health check.** The miner image has a `HEALTHCHECK` that runs `grubdrops health` (the image has no curl or wget). `deploy/docker-compose.yml` spells it out so it can be tuned.
+
+### Changed
+
+- **`/healthz` fails when a runner stalls.** It returns 503 when a runner is more than 15 minutes past its own scheduled scan. Sleep windows, logged-out accounts and platform outages don't count.
+
 ## [2.6.0] — 2026-12-23
 
 ### Added

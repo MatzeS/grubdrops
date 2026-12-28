@@ -72,6 +72,11 @@ func main() {
 		fmt.Println(key)
 		return
 	}
+	// `grubdrops health` probes the running miner's /healthz (the Docker
+	// HEALTHCHECK; the distroless image has no curl or wget).
+	if len(os.Args) > 1 && os.Args[1] == "health" {
+		os.Exit(runHealth())
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	err := run(ctx)
 	stop()

@@ -162,10 +162,7 @@ func newServer(d Deps) *server {
 func (s *server) handler() http.Handler {
 	r := chi.NewRouter()
 	r.Use(middleware.Recoverer)
-	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte("ok\n"))
-	})
+	r.Get("/healthz", s.getHealthz)
 
 	r.Group(func(r chi.Router) {
 		r.Use(s.d.Session.LoadAndSave)

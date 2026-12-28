@@ -37,6 +37,15 @@ services:
       GRUB_OIDC_PROVIDER_NAME: ${GRUB_OIDC_PROVIDER_NAME:-authentik}
       GRUB_OIDC_ALLOWED_EMAILS: ${GRUB_OIDC_ALLOWED_EMAILS:-}
       GRUB_OIDC_ALLOWED_GROUPS: ${GRUB_OIDC_ALLOWED_GROUPS:-}
+    # The image ships this HEALTHCHECK already; it is spelled out here so you can
+    # tune it. `grubdrops health` fails when the web server is down or a runner
+    # is overdue for its scan (the image has no curl).
+    healthcheck:
+      test: ["CMD", "/grubdrops", "health"]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
     volumes:
       # The miner runs as distroless nonroot (UID 65532). A host-owned bind
       # mount leaves SQLite unable to write miner.db. Make it writable first:
